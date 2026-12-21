@@ -1,0 +1,23 @@
+{
+  "name": "whatsapp-fitness-bot",
+  "version": "1.0.0",
+  "description": "WhatsApp Fitness Coach Chatbot supporting Meta WhatsApp Cloud API, hybrid rule-based + optional Gemini AI coaching, and a local WhatsApp Web simulator.",
+  "type": "module",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "node --watch src/server.js",
+    "test": "node --test tests/*.test.js"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "keywords": [
+    "whatsapp",
+    "chatbot",
+    "fitness",
+    "meta-cloud-api",
+    "gemini"
+  ],
+  "license": "MIT"
+}

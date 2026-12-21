@@ -1,0 +1,21 @@
+services:
+  - type: web
+    name: whatsapp-fitness-bot
+    runtime: node
+    plan: free
+    buildCommand: npm test
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: WHATSAPP_VERIFY_TOKEN
+        value: fitness_bot_verify_token
+      - key: WHATSAPP_ACCESS_TOKEN
+        sync: false
+      - key: WHATSAPP_PHONE_NUMBER_ID
+        sync: false
+      - key: WHATSAPP_APP_SECRET
+        sync: false
+      - key: WHATSAPP_API_VERSION
+        value: v21.0
+      - key: GEMINI_API_KEY
+        sync: false

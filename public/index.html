@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FitPulse — WhatsApp Fitness Chatbot Simulator</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Left Sidebar: Simulated Contacts & Quick Commands -->
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <div class="brand">
+          <span class="brand-badge">FP</span>
+          <div>
+            <h1>FitPulse Bot</h1>
+            <p id="mode-status">Loading status...</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="sidebar-section">
+        <label class="field-label" for="phone-select">Active WhatsApp Number</label>
+        <div class="phone-row">
+          <input id="phone-input" type="text" value="15550101001" aria-label="WhatsApp phone number" />
+          <button id="switch-phone-btn" class="btn-secondary" type="button">Load</button>
+        </div>
+        <div class="quick-actions-row">
+          <button id="reset-user-btn" class="btn-danger-outline" type="button">Reset Onboarding</button>
+          <button id="simulate-webhook-btn" class="btn-secondary" type="button" title="Send via real POST /webhook Cloud API format">Test Webhook</button>
+        </div>
+      </div>
+
+      <div class="sidebar-section">
+        <h2>Quick Commands</h2>
+        <div class="command-chips" id="command-chips">
+          <button type="button" data-cmd="hi">hi</button>
+          <button type="button" data-cmd="today">today</button>
+          <button type="button" data-cmd="plan">plan</button>
+          <button type="button" data-cmd="macros">macros</button>
+          <button type="button" data-cmd="done">done</button>
+          <button type="button" data-cmd="water 500">water 500</button>
+          <button type="button" data-cmd="weight 73.5">weight 73.5</button>
+          <button type="button" data-cmd="stats">stats</button>
+          <button type="button" data-cmd="how to squat">how to squat</button>
+        </div>
+      </div>
+
+      <div class="sidebar-section">
+        <h2>Saved Users</h2>
+        <ul id="users-list" class="users-list"></ul>
+      </div>
+    </aside>
+
+    <!-- Center: WhatsApp Chat Window -->
+    <main class="chat-pane">
+      <header class="chat-header">
+        <div class="chat-contact">
+          <div class="avatar">🏋️</div>
+          <div>
+            <div class="contact-name">FitPulse Coach <span class="verified-pill">WhatsApp Bot</span></div>
+            <div class="contact-sub" id="onboarding-badge">Status: Ready</div>
+          </div>
+        </div>
+        <div class="header-meta" id="engine-badge">Engine: Hybrid</div>
+      </header>
+
+      <section id="chat-messages" class="chat-messages" aria-live="polite"></section>
+
+      <form id="chat-form" class="chat-composer">
+        <input
+          id="message-input"
+          type="text"
+          placeholder="Message FitPulse (e.g. 'hi', 'today', 'weight 74.5', 'how to plank')..."
+          autocomplete="off"
+          aria-label="Message text"
+        />
+        <button id="send-btn" class="btn-primary" type="submit">Send</button>
+      </form>
+    </main>
+
+    <!-- Right Inspector: Fitness Dashboard + Meta Cloud API Payload Inspector -->
+    <aside class="inspector-pane">
+      <div class="inspector-tabs" role="tablist">
+        <button class="tab-btn active" data-tab="profile" type="button" role="tab" aria-selected="true">Fitness Profile</button>
+        <button class="tab-btn" data-tab="payload" type="button" role="tab" aria-selected="false">Webhook JSON</button>
+      </div>
+
+      <div id="tab-profile" class="tab-content active">
+        <div class="stat-grid">
+          <div class="stat-card">
+            <span class="stat-label">Streak</span>
+            <strong id="stat-streak">0 days</strong>
+          </div>
+          <div class="stat-card">
+            <span class="stat-label">Workouts</span>
+            <strong id="stat-workouts">0</strong>
+          </div>
+          <div class="stat-card">
+            <span class="stat-label">Calories</span>
+            <strong id="stat-calories">-- kcal</strong>
+          </div>
+          <div class="stat-card">
+            <span class="stat-label">BMI</span>
+            <strong id="stat-bmi">--</strong>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>Athlete Profile</h3>
+          <dl class="meta-list" id="profile-details"></dl>
+        </div>
+
+        <div class="card">
+          <h3>Daily Macro Targets</h3>
+          <dl class="meta-list" id="macro-details"></dl>
+        </div>
+
+        <div class="card">
+          <h3>Today's Focus</h3>
+          <p id="today-focus" class="muted"></p>
+        </div>
+      </div>
+
+      <div id="tab-payload" class="tab-content">
+        <div class="card">
+          <h3>Last Outgoing WhatsApp Payload</h3>
+          <p class="muted">Inspect in Chrome DevTools Network tab (`POST /api/simulate` or `POST /webhook`).</p>
+          <pre id="payload-json" class="json-view">{}</pre>
+        </div>
+        <div class="card">
+          <h3>Recent Webhook / Simulator Events</h3>
+          <div id="events-list" class="events-list"></div>
+        </div>
+      </div>
+    </aside>
+  </div>
+
+  <script src="/app.js" type="module"></script>
+</body>
+</html>
